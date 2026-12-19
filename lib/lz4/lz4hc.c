@@ -73,11 +73,7 @@ typedef enum { noDictCtx, usingDictCtxHc } dictCtx_directive;
 
 /*===   Constants   ===*/
 #define OPTIMAL_ML (int)((ML_MASK-1)+MINMATCH)
-/*
- * Kernel stack safety: compression levels >= 10 are clamped to level 9.
- * Keep the unused optimal parser's local workspace within the stack limit.
- */
-#define LZ4_OPT_NUM   (1<<7)
+#define LZ4_OPT_NUM   (1<<12)
 
 
 /*===   Macros   ===*/
@@ -115,10 +111,6 @@ static cParams_t LZ4HC_getCLevelParams(int cLevel)
     if (cLevel < 1)
         cLevel = LZ4HC_CLEVEL_DEFAULT;
     cLevel = MIN(LZ4HC_CLEVEL_MAX, cLevel);
-
-    /* Levels 10+ use the optimal parser with a kernel-unsafe stack workspace. */
-    if (cLevel >= LZ4HC_CLEVEL_OPT_MIN)
-        cLevel = LZ4HC_CLEVEL_OPT_MIN - 1;
     return k_clTable[cLevel];
 }
 

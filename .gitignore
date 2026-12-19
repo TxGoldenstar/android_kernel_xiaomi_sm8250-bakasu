@@ -134,13 +134,3 @@ all.config
 
 # fetched Android config fragments
 kernel/configs/android-*.cfg
-
-# BakaSU artwork excluded pending separate asset review
-/KernelSU/docs/BakaSU_Clean.svg
-/KernelSU/docs/BakaSU_Full.svg
-/KernelSU/manager/app/src/main/res/drawable/ic_launcher_foreground.xml
-/fs/susfs.c.before-format-fix
-
-# Accidental empty files
-/=
-/AudioDTOValue
