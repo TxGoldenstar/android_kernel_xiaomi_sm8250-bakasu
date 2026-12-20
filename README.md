@@ -1,106 +1,50 @@
-# BakaSU + SUSFS for Redmi K40 (alioth)
+# Astrology Kernel for Redmi K40 (alioth)
 
-An independently maintained Linux kernel source tree for the
-Xiaomi Redmi K40 (`alioth`), based on Linux 4.19.325.
+A custom Linux kernel for **PixelOS 17 (Android 17)** on the Xiaomi Redmi K40, with BakaSU and SUSFS.
 
-## Project Status
+**[Stable · 20 December 2026](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/tag/astrology-4.19.325-20261220-test1)** · [Download AnyKernel3 ZIP](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/download/astrology-4.19.325-20261220-test1/Astrology-alioth-20261220-AK3-TEST.zip) · [SHA256SUMS](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/download/astrology-4.19.325-20261220-test1/SHA256SUMS) · [Build from source](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/blob/astrology/20261220/README.md#build-on-linux)
 
-The current build has been boot-tested on a Redmi K40 running
-PixelOS 17 (Android 17).
+> Already running Test 1? You have the stable build. The ZIP, installer and tag still carry the test labels so the original links and checksum stay valid. No need to flash again.
 
-- Device: Xiaomi Redmi K40 (`alioth`)
-- Kernel release: `4.19.325-cip135-st19-Astrology`
-- Root implementation: BakaSU
-- BakaSU version code: `35252`
-- BakaSU source commit: `d5e9e025`
-- SUSFS: v2.3.0 (NON-GKI)
-SUSFS Patch: JackA1ltman/NonGKI_Kernel_Build_2nd
-- Compiler: Android LLVM r596125, Clang 22.0.2
+## December release
 
-The maintainer verified that the test device boots, root works, and
-the SUSFS command-line tool reports version `v2.3.0` and the enabled
-feature list.
+Use [`astrology/20261220`](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/tree/astrology/20261220) for the stable build. The default `main` branch retains the October kernel.
 
-This does not imply exhaustive hardware, long-duration stability,
-or compatibility testing across other ROMs and firmware versions.
+| Component | Stable build |
+| --- | --- |
+| Kernel | `4.19.325-cip136-st20-Astrology` |
+| BakaSU | [35341](https://github.com/Baka-SU/BakaSU/commit/5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac) |
+| SUSFS | v2.4.0 NON-GKI · [JackA1ltman's Linux 4.19 patch](https://github.com/JackA1ltman/NonGKI_Kernel_Build_2nd/blob/9cf4a5cf8598f4ed0cb4ecf3513702eaf0d32a4b/Patches/Patch/susfs_patch_to_4.19.patch) |
+| Build | Android Clang 22.0.2 (r596125) · ARM64 · 4 KiB pages · ThinLTO · CFI |
 
-## SUSFS Features Reported by the Test Device
+## Before flashing
 
-- SUS_PATH
-- SUS_MOUNT
-- SUS_KSTAT
-- SPOOF_UNAME
-- ENABLE_LOG
-- HIDE_KSU_SUSFS_SYMBOLS
-- SPOOF_CMDLINE_OR_BOOTCONFIG
-- OPEN_REDIRECT
-- SUS_MAP
+The maintainer verified boot, reboot and root access on one Redmi K40 running PixelOS 17. Testing has yet to cover every hardware feature, other ROMs or long-term stability.
 
-## Build Information
+- Confirm the device codename is `alioth`. Save the original boot image for your installed ROM and make sure you can restore it.
+- Use [`Astrology-alioth-20261220-AK3-TEST.zip`](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/download/astrology-4.19.325-20261220-test1/Astrology-alioth-20261220-AK3-TEST.zip). The AnyKernel3 package updates the A/B boot partition. It includes no separate DTBO, vendor_boot, firmware or kernel modules.
+- Compare the ZIP's SHA-256 with [SHA256SUMS](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/download/astrology-4.19.325-20261220-test1/SHA256SUMS) before flashing.
 
-The verified build used an Ubuntu build environment and Android LLVM
-r596125 / Clang 22.0.2.
+<details>
+<summary>中文说明 · 下载与刷入前检查</summary>
 
-The exact defconfig and full build invocation still need to be
-documented before this source snapshot can be considered fully
-reproducible.
+本版在 Redmi K40（`alioth`）的 PixelOS 17 上验证了开机、重启和 Root。尚未逐项测试所有硬件功能，也未验证其他 ROM 或长期稳定性。
 
-## Source Provenance
+请下载上方的 AnyKernel3 刷机包并核对 SHA-256。刷入前，备份当前系统的原始 boot 镜像，确认有可用的恢复方法。文件名保留了 `TEST`，已刷 Test 1 的用户无需重刷。
 
-The parent kernel source was imported without its original top-level
-Git history. Its original repository URL and base commit were not
-preserved in this working copy, so this project does not claim an
-unverified upstream URL or commit.
+</details>
 
-Existing source copyright notices and license files are retained.
-If the original parent repository is identified later, this section
-should be updated with the exact source URL and revision.
+## Finding the right source
 
-BakaSU source:
-https://github.com/Baka-SU/BakaSU
-Pinned source commit: `d5e9e025`
+The [build guide](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/blob/astrology/20261220/README.md#build-on-linux) covers the toolchain and the BakaSU submodule, which GitHub's automatic source archives omit.
 
-SUSFS original kernel integration reference:
-AstideLabs/android_kernel_xiaomi_sm8250
+| Release | Kernel | Source and documentation |
+| --- | --- | --- |
+| [December 2026](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/tag/astrology-4.19.325-20261220-test1) | `cip136-st20` | [Exact source](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/tree/7ec18af7cfcb382e7767a739d217d27af2d0df8b) · [Revisions and credits](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/blob/7ec18af7cfcb382e7767a739d217d27af2d0df8b/SOURCES.md) |
+| [October 2026](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/releases/tag/astrology-4.19.325-20261029) | `cip135-st19` | [Original notes](https://github.com/TxGoldenstar/android_kernel_xiaomi_sm8250-bakasu/blob/cac5e696c8d42c609981f2d6f83bc198708e4c8d/README.md) · [Source history](SOURCES.md) |
 
-Reference release: v20260821-a8adb967
-Original SUSFS version: v2.2.0
+## Credits and licensing
 
-Original integration commits:
-- 794e35b14239fe5a6b13d3d2069ab6004c3f00ae
-- 913b8219fcded28cb7f1cad90c182546452e7c21
-- 757a6fb42c6cdc0b0e3b80645780c9e140df4bb9
+Thanks to the Linux and PixelOS maintainers, BakaSU, simonpunk, JackA1ltman, AstideLabs / ApartTUSITU, osm0sis and the Xiaomi SM8250 community.
 
-Upstream SUSFS project:
-https://gitlab.com/simonpunk/susfs4ksu
-
-The current v2.3.0 NON-GKI implementation is a custom
-adaptation for Linux 4.19.325, not an official upstream release.
-
-See SOURCES.md for detailed source attribution and modification history.
-
-## Installation and Recovery
-
-This kernel is intended for the Redmi K40 (`alioth`). Do not assume
-that it is compatible with other devices or ROMs.
-
-Back up the current boot image and make sure a recovery method is
-available before installing a kernel. Keep the original boot image
-separate from this source repository.
-
-Prebuilt images and installation packages, when published, should be
-distributed through GitHub Releases rather than committed into the
-source tree.
-
-## Licensing
-
-This repository contains components with different licensing terms.
-See `COPYING`, `LICENSES/`, and the license files and notices supplied
-with individual components.
-
-BakaSU has separate licensing terms for its kernel and non-kernel
-components. Preserve its upstream license notices; this README does
-not relicense every file under a single project-wide license.
-
-SUSFS and other incorporated components retain their respective
-upstream notices and applicable license terms.
+See [COPYING](COPYING), [LICENSES](LICENSES/) and each component's notices. BakaSU has separate terms for kernel and non-kernel components. The original copyright and license notices apply to their respective files.
